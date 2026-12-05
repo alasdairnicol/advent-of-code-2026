@@ -4,11 +4,11 @@ from collections import Counter
 
 
 def do_part_1(counter: Counter) -> int:
-    return math.prod(k for k, v in counter.most_common(3))
+    return math.prod(k for k, _ in counter.most_common(3))
 
 
 def do_part_2(counter: Counter) -> int:
-    return math.prod(k for k, v in counter.most_common()[-3:])
+    return math.prod(k for k, _ in counter.most_common()[-3:])
 
 
 def main() -> None:

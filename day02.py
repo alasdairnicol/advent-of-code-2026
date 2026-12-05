@@ -3,7 +3,6 @@ import itertools
 
 colours = "roygbv"
 colours_dict = {x: i for i, x in enumerate(colours)}
-print(colours_dict)
 
 
 def distance(x, y):
