@@ -1,5 +1,8 @@
 #!/usr/bin/env python
 from functools import partial
+from typing import Callable
+
+type Button = Callable[[int], int]
 
 
 def append(value: int, digit: int) -> int:
@@ -32,7 +35,7 @@ def backspace(value: int) -> int:
     return value // 10
 
 
-def parse_button(input_str):
+def parse_button(input_str: str) -> Button:
     input_str = input_str[1:-1]
     if input_str[0] == "*":
         return partial(multiply, digit=int(input_str[1:]))
@@ -49,11 +52,11 @@ def parse_button(input_str):
         return partial(append, digit=int(input_str))
 
 
-def make_buttons(line: str):
+def make_buttons(line: str) -> list[Button]:
     return [parse_button(b) for b in line.split(" ")]
 
 
-def do_part_1(buttons) -> int:
+def do_part_1(buttons: list[Button]) -> int:
     seen = {0}
     for b1 in buttons:
         for b2 in buttons:
@@ -62,7 +65,7 @@ def do_part_1(buttons) -> int:
     return sum(seen)
 
 
-def do_part_2(buttons) -> int:
+def do_part_2(buttons: list[Button]) -> int:
     seen = set()
     queue = {0}
     while queue:
